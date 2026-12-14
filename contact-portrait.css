@@ -1,0 +1,51 @@
+/* One form moves between the page and the dialog. Only increase the gap
+   immediately after the consent row: four times the original .9rem. */
+#contact-form > .consent + #copy {margin-top:3.6rem}
+.portrait-contact {min-width:0}
+.portrait-contact > span {display:block}
+.portrait-mini .portrait-telegram {
+  display:inline-flex;align-items:center;gap:.65rem;min-height:44px;
+  max-width:min(100%,16rem);margin-top:.62rem;font-size:1rem;
+  font-weight:500;line-height:1.32;letter-spacing:-.02em;color:var(--paper)
+}
+.portrait-mini .portrait-telegram::after {display:none}
+.portrait-telegram svg {
+  color:var(--red);width:1.625rem;flex:none;
+  transition:color .25s,transform .4s var(--spring)
+}
+.portrait-telegram b {
+  font-weight:inherit;overflow-wrap:anywhere;text-wrap:balance;
+  text-decoration:underline;text-decoration-color:#f5f4ef77;
+  text-decoration-thickness:1px;text-underline-offset:.2em;
+  transition:text-decoration-color .2s
+}
+.portrait-telegram:is(:hover,:focus-visible) svg {color:var(--paper);transform:rotate(-9deg)}
+.portrait-telegram:is(:hover,:focus-visible) b {text-decoration-color:var(--red)}
+@media (min-width:881px) and (max-width:1070px) {
+  #contact .portrait-mini,.inquiry .portrait-mini {gap:1.1rem}
+  .portrait-mini .portrait-telegram {gap:.5rem;font-size:.925rem}
+  .portrait-telegram svg {width:1.4rem}
+}
+@media (max-width:880px) {
+  #contact-form > .consent + #copy {margin-top:clamp(2.75rem,7svh,3.6rem)}
+  .inquiry .contact-shell {
+    display:grid;grid-template-columns:max-content minmax(0,1fr);
+    row-gap:.55rem;align-items:center
+  }
+  .inquiry .contact-shell h2 {grid-column:2;grid-row:1}
+  .inquiry .portrait-mini,.inquiry .portrait-contact {display:contents}
+  .inquiry .portrait-mini img {grid-row:1;grid-column:1}
+  .inquiry .portrait-mini .portrait-telegram {
+    grid-column:1/-1;grid-row:2;max-width:100%;
+    justify-self:start;margin:0;font-size:.94rem
+  }
+  .inquiry .contact-panel {row-gap:1rem}
+}
+@media (max-width:480px) {
+  #contact .portrait-mini {gap:1.1rem}
+  .portrait-mini .portrait-telegram,
+  .inquiry .portrait-mini .portrait-telegram {font-size:.91rem;gap:.5rem}
+  .portrait-telegram svg {width:1.4rem}
+  .inquiry .contact-shell {padding-right:0}
+  .inquiry .contact-shell h2 {padding-right:1.35rem}
+}

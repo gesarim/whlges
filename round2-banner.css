@@ -1,0 +1,76 @@
+/* One editorial close to the five process steps. */
+#process .journey__end {
+  --night:#171615;
+  position:relative; isolation:isolate; display:grid;
+  grid-template-columns:minmax(0,55fr) minmax(0,45fr);
+  gap:0; align-items:stretch; overflow:hidden;
+  margin-top:clamp(3.2rem,7vw,10rem);
+  border:0; padding:0;
+  color:var(--paper); background:var(--night);
+}
+.journey__message {
+  align-self:center;
+  position:relative; z-index:2;
+  min-width:0; padding:clamp(2.65rem,5.25vw,8rem) 0 clamp(2.65rem,5.25vw,8rem) clamp(1.7rem,4.55vw,7.5rem);
+}
+.journey__message h3 {
+  max-width:6.56em;
+  margin-left:-.048em;
+  font-size:clamp(2.6rem,6.65vw,11rem);
+  line-height:.945;
+  letter-spacing:-.076em;
+  font-weight:700;
+  overflow-wrap:anywhere;
+}
+#process .journey__message p {
+  margin:clamp(1.2rem,1.9vw,2.4rem) 0 clamp(1.6rem,2.65vw,4rem);
+  max-width:95%;
+  font-size:clamp(1rem,1.63vw,2.6rem);
+  line-height:1.28;
+  color:#e7e1d8; letter-spacing:-.03em; overflow-wrap:anywhere;
+}
+.journey__message .cta {max-width:100%; overflow-wrap:anywhere;text-align:center;padding-block:.85em}
+.journey__message .cta::after {
+  content:"";width:.9em;height:.9em;flex:none;
+  background:currentColor;
+  clip-path:polygon(15% 0,100% 0,100% 85%,86% 85%,86% 24%,10% 100%,0 90%,76% 14%,15% 14%);
+}
+.journey__cover {position:relative;isolation:isolate; pointer-events:none}
+.journey__cover::before {
+  content:""; position:absolute; inset:0 -1% 0 -7%;
+  background:radial-gradient(circle,#fff8eb4d .75px,transparent 1px) 0 0/6px 6px;
+  mask-image:radial-gradient(ellipse at 68% 53%,#000,transparent 76%);
+}
+.journey__cover img {
+  position:absolute; z-index:1; bottom:-2%; left:0;
+  object-fit:contain; object-position:50% 100%;
+  width:98%; height:99%; filter:grayscale(100%) contrast(1.07) drop-shadow(-3px 1px 0 #f7f2e7);
+}
+.journey__fan {
+  position:absolute; width:124%; max-width:none;
+  left:-10%; top:53%; transform:translateY(-50%) rotate(-12deg);
+}
+.journey__ink {position:absolute;z-index:2;width:112%;left:-4%;bottom:2%;max-width:none;transform:rotate(-5deg)}
+@media(max-width:720px) {
+  #process .journey__end {grid-template-columns:minmax(0,1fr)}
+  .journey__message {
+    padding:clamp(1.8rem,8vw,4rem) clamp(1.25rem,6.2vw,3rem) 0;
+  }
+  .journey__message h3 {font-size:clamp(2rem,11.45vw,5.2rem)}
+  #process .journey__message p {max-width:100%;font-size:clamp(1rem,4vw,1.4rem);margin:1rem 0 1.4rem;}
+  .journey__cover {margin-top:1.8rem;aspect-ratio:1.16}
+  .journey__cover img {width:100%;height:104%;bottom:-4%}
+  .journey__fan {width:110%;left:-4%;top:65%}
+  .journey__ink {bottom:0}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .journey__message .cta::after {transition:transform .32s var(--spring)}
+  .journey__message .cta:is(:hover,:focus-visible)::after {transform:translate(.1em,-.1em)}
+  @supports (animation-timeline:view()) {
+    #process .journey__end {view-timeline-name:--process-finale}
+    .journey__fan {animation:whlges-fold 1s linear both;animation-timeline:--process-finale;animation-range:entry 0% exit 100%}
+    .journey__ink path {stroke-dasharray:1;animation:whlges-ink 1s linear both;animation-timeline:--process-finale;animation-range:entry 38% cover 52%}
+  }
+}
+@keyframes whlges-fold {from{transform:translateY(-50%) rotate(-36deg)}to{transform:translateY(-50%) rotate(9deg)}}
+@keyframes whlges-ink {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}

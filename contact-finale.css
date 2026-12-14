@@ -1,0 +1,224 @@
+/* Two editions of the same closing spread. The JS moves one real form
+   between them; field styles and the consent-to-submit spacing are shared. */
+#contact.section {
+  --form-width:clamp(19.25rem,32vw,25rem);
+  display:grid;grid-template-columns:minmax(0,76rem) var(--form-width);
+  justify-content:center;gap:clamp(1.7rem,4vw,6.5rem);isolation:isolate;
+  position:relative;overflow:clip;align-items:stretch;padding-block:0
+}
+#contact .finale {
+  position:relative;display:grid;min-width:0;isolation:isolate;
+  container-type:inline-size;
+  grid-template-columns:minmax(0,48fr) minmax(0,52fr);
+  grid-template-rows:1.72fr 1fr;
+  grid-template-areas:'title portrait' 'address portrait';
+  min-height:clamp(35.5rem,46.6vw,56rem)
+}
+#contact .finale h2 {
+  grid-area:title;align-self:end;position:relative;z-index:2;
+  margin-left:-.043em;font-size:12cqw;line-height:.91;
+  letter-spacing:-.073em;text-wrap:balance;overflow-wrap:anywhere
+}
+#contact .finale h2 em {
+  display:block;margin-top:.16em;
+  font-size:.589em;line-height:1.01;letter-spacing:-.049em;
+  text-wrap:balance;text-indent:.015em
+}
+#contact .finale .portrait-mini {display:contents}
+#contact .finale .portrait-contact {
+  grid-area:address;position:relative;align-self:start;z-index:2;
+  padding-block:clamp(2rem,4.2cqw,4rem) 2rem;
+  font-size:clamp(.94rem,2cqw,1.3rem)
+}
+#contact .finale .portrait-contact>span,.inquiry .portrait-contact>span {
+  display:block;color:#ceccc6;letter-spacing:-.02em;overflow-wrap:anywhere
+}
+#contact .finale .portrait-contact>span::before,
+.inquiry .portrait-contact>span::before {display:none}
+#contact .finale .portrait-telegram {
+  max-width:100%;margin-top:.15rem;
+  font-size:clamp(1rem,2.1cqw,1.38rem);
+}
+#contact .finale .portrait-telegram svg {width:1.58em}
+#contact .finale-plate {
+  grid-area:portrait;position:relative;min-width:0;align-self:stretch;
+  margin-inline:-10% -5%;isolation:isolate;pointer-events:none
+}
+#contact .finale-plate img {
+  position:absolute;bottom:-1px;left:0;width:100%;height:90%;
+  object-fit:contain;object-position:center bottom;aspect-ratio:auto;
+  filter:drop-shadow(-2px 0 0 #f7f2e7) drop-shadow(0 -1px 0 #f7f2e7)
+}
+#contact .finale-sun,#contact .finale-orbit {
+  position:absolute;max-width:none;transform-origin:center;
+  height:auto;overflow:visible
+}
+#contact .finale-sun {width:91%;left:5.5%;bottom:16%}
+#contact .finale-orbit {width:101%;left:1%;bottom:0}
+#contact img[src^="/media/"],.inquiry img[src^="/media/"] {
+  filter:none;object-fit:cover;object-position:50% 20%;
+  clip-path:inset(0 round 50% 50% 0 0)
+}
+#contact #contact-form {
+  align-self:center;justify-self:end;width:100%;max-width:25rem;
+  margin-block:clamp(4rem,5.25vw,6.5rem);z-index:1
+}
+#contact .form-kicker {font-size:clamp(1.65rem,2.17vw,2.15rem)}
+#contact #copy,.inquiry #copy {padding-block:.8em;max-width:100%;overflow-wrap:anywhere}
+#contact #copy::after,.inquiry #copy::after {
+  content:"";width:.9em;height:.9em;flex:none;
+  background:currentColor;
+  clip-path:polygon(15% 0,100% 0,100% 85%,86% 85%,86% 24%,10% 100%,0 90%,76% 14%,15% 14%)
+}
+#contact #status:not(:empty),.inquiry #status:not(:empty) {max-width:100%;overflow-wrap:anywhere}
+@media(min-width:881px) and (max-width:1100px){
+  #contact.section {column-gap:2.6vw}
+  #contact .finale {min-height:32rem;grid-template-rows:1.48fr 1fr}
+  #contact .finale-plate {margin-inline:-12% -3%}
+  #contact .finale .portrait-telegram {margin-top:.48rem;max-width:12rem}
+  #contact .finale-sun {bottom:19%}
+  #contact .finale-orbit {bottom:6%}
+}
+@media(max-width:880px){
+  #contact.section {
+    grid-template-columns:minmax(0,37rem);row-gap:0;
+    padding-top:clamp(2rem,6.5vw,4rem);
+  }
+  #contact .finale {
+    min-height:0;grid-template-rows:1.42fr 1fr;
+    grid-template-columns:minmax(0,49fr) minmax(0,51fr);
+    border-bottom:1px solid var(--line)
+  }
+  #contact .finale h2 {align-self:start;padding-top:5cqw;font-size:12.15cqw}
+  #contact .finale .portrait-contact {padding-block:5.1cqw 6cqw;font-size:clamp(.81rem,3.8cqw,1rem)}
+  #contact .finale .portrait-telegram {margin-top:.4rem;font-size:clamp(.80rem,3.7cqw,1rem);gap:.45rem}
+  #contact .finale-plate {margin-inline:-13% -7%}
+  #contact .finale-sun {bottom:18%}
+  #contact .finale-orbit {bottom:4%}
+  #contact #contact-form {justify-self:center;margin-block:clamp(2rem,7.6vw,3rem) 2.5rem}
+}
+
+/* The dialog is a smaller poster. A second portrait and diagonal print
+   replace the orbit; the address stays in the clear beside the face. */
+.inquiry {
+  width:63rem;max-width:calc(100% - 2rem);
+  background:var(--ink);border:1px solid #f6f5f02e
+}
+.inquiry .contact-panel {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,43.5%);
+  gap:clamp(1.5rem,3.6vw,3.7rem);
+  align-items:stretch;
+  padding:0 clamp(2.4rem,4.7vw,4.5rem) 0 0
+}
+.inquiry .contact-panel>.close {
+  z-index:4;right:.7rem;top:.7rem;outline-offset:0;
+  width:2.6rem;min-height:2.6rem
+}
+.inquiry .contact-shell {
+  display:grid;min-width:0;grid-template-columns:minmax(0,59fr) minmax(0,41fr);
+  grid-template-rows:auto minmax(0,1fr);
+  grid-template-areas:'title title' 'portrait address';
+  gap:0;isolation:isolate;align-items:stretch;
+  container-type:inline-size;padding:0;
+}
+.inquiry .contact-shell h2 {
+  grid-area:title;align-self:start;position:relative;z-index:2;
+  margin:0;padding:clamp(2.5rem,4.2vw,4rem) 0 0 10cqw;
+  font-size:17.3cqw;line-height:.91;letter-spacing:-.07em;
+  overflow-wrap:anywhere
+}
+.inquiry .contact-shell h2 em {
+  font-size:.93em;line-height:1.03;letter-spacing:-.046em;
+  text-wrap:balance;
+}
+.inquiry .contact-shell .portrait-mini {display:contents}
+.inquiry .contact-shell .portrait-contact {
+  display:block;position:relative;z-index:3;grid-area:address;
+  align-self:center;min-width:0;padding:0 0 0 4cqw
+}
+.inquiry .contact-shell .portrait-contact .portrait-telegram {
+  font-size:.95rem;letter-spacing:-.027em;line-height:1.32;
+  margin-top:.5rem;gap:.45rem
+}
+.inquiry .inquiry-print {
+  position:relative;grid-area:portrait;
+  min-height:57cqw;min-width:0;pointer-events:none;align-self:stretch
+}
+.inquiry .inquiry-print img {
+  display:block;position:absolute;bottom:0;left:0;
+  height:100%;width:auto;max-width:100%;aspect-ratio:4/5;max-height:100%;
+  object-fit:contain;object-position:left bottom;
+  border-radius:0;filter:drop-shadow(2px -1px 0 #f5f4ef);
+  mask-image:linear-gradient(90deg,black 90%,transparent)
+}
+.inquiry .inquiry-streak,.inquiry .inquiry-trace {
+  position:absolute;left:0;bottom:0;max-width:none;
+}
+.inquiry .inquiry-streak {width:98%;height:90%;object-fit:cover;overflow:visible}
+.inquiry .inquiry-trace {width:106%;height:64%;bottom:0;overflow:visible}
+.inquiry .form-slot {
+  align-self:center;width:100%;max-width:25rem;justify-self:end;
+  margin-block:3.85rem 2.68rem
+}
+.inquiry .form-kicker {font-size:clamp(1.42rem,2.35vw,1.75rem)}
+@media(max-width:880px){
+  .inquiry {width:30rem}
+  .inquiry .contact-panel {
+    grid-template-columns:minmax(0,1fr);row-gap:1.2rem;
+    padding:0 clamp(1rem,5.1vw,2.25rem) 1.2rem
+  }
+  .inquiry .contact-panel>.close {right:.4rem;top:.4rem;width:2.35rem}
+  .inquiry .contact-shell {
+    grid-template-columns:minmax(0,33fr) minmax(0,67fr);
+    grid-template-rows:auto auto;grid-template-areas:'portrait title' 'portrait address';
+    border-bottom:1px solid var(--line)
+  }
+  .inquiry .contact-shell h2 {
+    padding:1.15rem 1rem 0 3cqw;font-size:clamp(1.8rem,10.6cqw,2.85rem)
+  }
+  .inquiry .contact-shell .portrait-contact {
+    padding:.3rem 0 .75rem 3cqw;align-self:start
+  }
+  .inquiry .contact-shell .portrait-contact>span {display:none}
+  .inquiry .contact-shell .portrait-contact .portrait-telegram {
+    font-size:clamp(.82rem,3.9cqw,.95rem);margin-top:0;gap:.4rem
+  }
+  .inquiry .inquiry-print {min-height:44cqw;margin-left:calc(-1 * clamp(1rem,5.1vw,2.25rem))}
+  .inquiry .inquiry-streak {width:93%}
+  .inquiry .inquiry-print img {max-height:97%}
+  .inquiry .inquiry-trace {display:none}
+  .inquiry .form-slot {margin-block:0;justify-self:center}
+}
+@media(max-width:365px) {
+  .inquiry .contact-shell .portrait-contact .portrait-telegram {font-size:.78rem}
+  .inquiry .portrait-telegram svg {width:1.1rem}
+  .inquiry .contact-shell h2 {font-size:10.5cqw}
+}
+@media(prefers-reduced-motion:no-preference) {
+  #contact #copy::after,.inquiry #copy::after {transition:transform .35s var(--spring)}
+  #contact #copy:is(:hover,:focus-visible)::after,.inquiry #copy:is(:hover,:focus-visible)::after {transform:translate(.1em,-.1em)}
+  .inquiry[open] .inquiry-trace path {animation:whlges-sign .68s .15s var(--spring) both;stroke-dasharray:1}
+  @supports (animation-timeline:view()) {
+    #contact .finale {view-timeline-name:--last-spread}
+    #contact .finale-orbit {
+      animation:whlges-flight 1s linear both;
+      animation-timeline:--last-spread;animation-range:entry 0% cover 50%;
+    }
+  }
+}
+@keyframes whlges-flight {from{transform:rotate(-25deg)}to{transform:rotate(-3deg)}}
+@keyframes whlges-sign {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+
+/* finale-sans-title: keep the original grid and artwork, use one bold family. */
+#contact .finale h2 {
+  font-size:clamp(1.65rem,8.05cqw,6rem);line-height:.96;
+  letter-spacing:-.06em;
+}
+#contact .finale h2 em {
+  font-family:inherit;font-weight:inherit;font-style:normal;
+  font-size:inherit;line-height:inherit;letter-spacing:inherit;
+  text-indent:0;margin-top:.105em;
+}
+@media(max-width:880px){
+  #contact .finale h2 {font-size:clamp(1.23rem,9.05cqw,3.6rem)}
+}

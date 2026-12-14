@@ -1,0 +1,170 @@
+/* WHLGES — contents strip. Keep the original masthead in flow as a stable
+   #top anchor. Only its inner rail floats, never a second copy of the links. */
+:root:has(#top .nav-rail){
+  --rail-top:calc(.75rem + env(safe-area-inset-top,0px));
+  scroll-padding-block-start:calc(var(--rail-top) + 4.35rem);
+}
+#top{
+  position:relative;display:block;height:var(--head);padding:0;
+  z-index:31;isolation:isolate;
+}
+body>.skip{z-index:32}
+#top .nav-rail{
+  position:relative;display:flex;align-items:center;justify-content:space-between;
+  gap:1.5vw;height:100%;padding-inline:var(--gutter);
+}
+#top .brand{display:flex;align-items:center;min-height:44px;flex:none}
+#top .top-cta{
+  flex:0 1 auto;min-width:0;max-width:24vw;max-height:calc(var(--head) - 10px);
+  overflow:hidden;overflow-wrap:anywhere;text-align:center;text-wrap:balance;
+}
+#top #nav{gap:clamp(.12rem,.55vw,.75rem);flex:none}
+#top #nav a{
+  --marker-size:.93em;
+  border:0;border-radius:50rem;isolation:isolate;
+  color:inherit;text-decoration:none;min-height:2.75rem;
+  padding:0 1.35em;white-space:nowrap;
+  transition:color .2s,background-color .24s;
+}
+#top #nav a:after{content:none;display:none}
+#top #nav a:before{
+  content:"";position:absolute;left:.61em;top:50%;
+  width:var(--marker-size);height:var(--marker-size);
+  background:center/contain no-repeat url('assets/icon.svg');pointer-events:none;
+  transform:translateY(-50%) rotate(-55deg) scale(.35);opacity:0;
+  transition:opacity .18s,transform .5s var(--spring);
+}
+#top #nav a[aria-current=location]{
+  color:var(--paper);background-color:var(--ink);
+  padding-inline:1.99em .71em;
+}
+#top #nav a[aria-current=location]:before{
+  opacity:1;transform:translateY(-50%) rotate(0) scale(1);
+}
+#top #nav a:focus-visible,#top .menu:focus-visible,#top .brand:focus-visible{
+  outline:2px solid #c1390e;outline-offset:2px;
+}
+@media(hover:hover){
+  #top #nav a:not([aria-current]):hover{background-color:#e5e3db}
+  #top #nav a[aria-current]:hover:before{transform:translateY(-50%) rotate(110deg) scale(1.08)}
+  #top .menu:hover{background:#e5e3db}
+}
+#top .read-line{
+  position:fixed;inset:0 0 auto;width:100%;height:3px;
+  pointer-events:none;background:var(--red);transform-origin:left center;
+  transform:scaleX(0);
+}
+/* With large CMS labels, switch to the menu button rather than clip a link.
+   Width is intrinsic on desktop to keep the bar compact with fewer sections. */
+#top[data-docked] .nav-rail{
+  position:fixed;inset:var(--rail-top) 0 auto;
+  width:max-content;max-width:calc(100% - 2rem);margin-inline:auto;
+  height:auto;padding:4px;gap:0;
+  border-radius:999px;background-color:#f7f6f1;
+  border:1px solid #1818162b;
+  box-shadow:0 1px 2px #24170e0d,0 6px 26px #24170e1e;
+  animation:floatContents .44s var(--spring) both;
+}
+#top[data-docked] :is(.brand,.top-cta),#top[data-docked][data-no-nav] .nav-rail{display:none}
+#top[data-docked]:not([data-collapsed]) #nav a{min-height:2.75rem}
+#top[data-docked]:not([data-collapsed]) #nav{gap:.1rem}
+#top[data-docked]:not([data-collapsed]) #nav a{font-size:.9rem}
+#top[data-docked]:not([data-collapsed]) #nav a:focus-visible{outline-offset:0}
+@keyframes floatContents{
+  from{opacity:0;transform:translateY(-55%) scale(.98)}
+  to{opacity:1;transform:none}
+}
+#top[data-collapsed] .nav-rail{gap:clamp(.3rem,2vw,1rem)}
+#top[data-collapsed] .top-cta{
+  margin-left:auto;max-width:18rem;min-height:2.55rem;
+  line-height:1.15;padding-inline:clamp(.5rem,3.15vw,1.25rem);
+}
+#top[data-collapsed] .menu{
+  flex:0 0 44px;display:grid;place-content:center;gap:.42rem;
+  height:44px;width:44px;margin:0 -.52rem 0 0;
+  border-radius:100%;transition:background-color .25s;
+}
+#top[data-collapsed] .menu i{
+  background:var(--ink);height:2px;width:1.46rem;
+  transition:transform .36s var(--spring);
+}
+#top[data-collapsed] .menu[aria-expanded=true] i:first-child{transform:translateY(calc(.21rem + 1px)) rotate(45deg)}
+#top[data-collapsed] .menu[aria-expanded=true] i:last-child{transform:translateY(calc(-.21rem - 1px)) rotate(-45deg)}
+/* Generated only while docked. The label is derived from a real CMS anchor. */
+#top[data-collapsed][data-docked] .nav-rail{padding:4px;gap:0}
+#top[data-collapsed][data-docked] .menu{
+  position:relative;display:grid;align-items:center;justify-content:center;
+  grid-template-columns:minmax(0,auto) 18px;grid-template-rows:repeat(2,2px);
+  gap:.37rem .88rem;padding:0 1rem;margin:0;
+  width:max-content;max-width:min(19rem,calc(100vw - 3rem));flex:0 1 auto;
+  height:44px;border-radius:999px;
+  color:var(--ink);font-size:.95rem;font-weight:500;letter-spacing:-.025em;
+}
+#top[data-collapsed][data-docked] .menu:before{
+  grid-area:1 / 1 / 3 / 2;content:attr(data-caption);white-space:nowrap;
+  min-width:0;overflow:hidden;text-overflow:ellipsis;line-height:1.35;text-align:left;
+}
+#top[data-collapsed][data-docked] .menu[data-marked]{
+  color:var(--paper);background-color:var(--ink);padding-left:2.25rem;
+}
+#top[data-collapsed][data-docked] .menu[data-marked]:after{
+  position:absolute;content:'';left:.78rem;top:50%;width:1rem;height:1rem;
+  background:center/contain no-repeat url('assets/icon.svg');
+  transform:translateY(-50%);transition:transform .42s var(--spring);
+}
+#top[data-collapsed][data-docked] .menu[data-marked]:is(:hover,[aria-expanded=true]):after{
+  transform:translateY(-50%) rotate(105deg)
+}
+#top[data-collapsed][data-docked] .menu i{grid-column:2;width:18px;background:currentColor}
+#top[data-collapsed][data-docked] .menu[aria-expanded=true] i:first-child{transform:translateY(calc(.185rem + 1px)) rotate(45deg)}
+#top[data-collapsed][data-docked] .menu[aria-expanded=true] i:last-child{transform:translateY(calc(-.185rem - 1px)) rotate(-45deg)}
+
+#top[data-collapsed] #nav{
+  display:none;position:absolute;inset:calc(100% + .45rem) var(--gutter) auto;
+  padding:.65rem;background-color:var(--paper);overflow:auto;overscroll-behavior:contain;
+  max-height:calc(100vh - var(--head) - var(--rail-top) - 1rem);
+  max-height:calc(100dvh - var(--head) - var(--rail-top) - env(safe-area-inset-bottom,0px) - 1rem);
+  border-radius:1.55rem;border:1px solid #1818162b;
+  box-shadow:0 1px 2px #24170e0d,0 18px 42px #24170e2b;
+}
+#top[data-collapsed][data-docked] #nav{
+  inset-inline:50% auto;translate:-50% 0;width:min(22rem,calc(100vw - 2.25rem));
+}
+#top[data-collapsed].expanded #nav{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:.18rem;
+  animation:unfold .36s var(--spring);
+}
+#top[data-collapsed] #nav a{
+  border-radius:1rem;padding:.33em .7em;min-height:2.28em;
+  font-size:clamp(1.45rem,6vw,1.8rem);letter-spacing:-.044em;line-height:1.08;
+  white-space:normal;overflow-wrap:anywhere;
+}
+#top[data-collapsed] #nav a[aria-current]{padding-right:2.1em}
+#top[data-collapsed] #nav a:before{left:auto;right:.72em}
+#main>section:focus[tabindex="-1"]{outline:none}
+@media(max-width:410px){
+  #top[data-collapsed] .top-cta{font-size:clamp(.77rem,3.65vw,.875rem);padding-inline:.72em}
+  #top[data-collapsed] .nav-rail{gap:.32rem}
+
+}
+@media(max-width:345px){
+  #top[data-collapsed]:not([data-docked]) .nav-rail{gap:.25rem;padding-inline:3.8vw}
+  #top[data-collapsed] .top-cta{font-size:.77rem;padding-inline:.65em}
+}
+@media(prefers-reduced-motion:reduce){
+  #top[data-docked] .nav-rail,#top[data-collapsed].expanded #nav{animation:none}
+  #top .read-line,#top #nav a,#top #nav a:before,#top .menu,#top .menu i{transition:none}
+}
+@media(forced-colors:active){
+  #top #nav a[aria-current]{outline:2px solid Highlight;outline-offset:-3px}
+  #top .read-line{background:Highlight;forced-color-adjust:none}
+}
+
+/* Large layouts have ample built-in negative space. Use it to house the
+   floating contents rail instead of showing a slice of the previous module. */
+@media(min-width:881px){
+  #main>#faq>div:first-child{top:max(8vh,calc(var(--rail-top) + 4.6rem))}
+  #main>section:is(#approach,#services,#cost){
+    scroll-margin-block-start:calc(0px - min(5.1rem,var(--rhythm) - 1rem));
+  }
+}

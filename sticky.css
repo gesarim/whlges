@@ -1,0 +1,51 @@
+/* Invitation in the same paper stock and silhouette as the contents strip. */
+.sticky-note{
+  position:fixed;inset:auto 0 calc(14px + env(safe-area-inset-bottom,0px));
+  z-index:20;display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto;
+  width:max-content;max-width:min(32rem,calc(100% - 1.5rem));margin-inline:auto;
+  padding:5px 5px 5px 1.05rem;gap:1.45rem;
+  background:#f7f6f1;color:var(--ink,#181816);border:1px solid #1818162b;border-radius:999px;
+  box-shadow:0 1px 2px #24170e0d,0 6px 26px #24170e1e;
+  font:inherit;visibility:hidden;opacity:0;pointer-events:none;transform:translateY(10px);
+  transition:opacity .24s ease,transform .24s ease,visibility 0s .24s;
+}
+.sticky-note[hidden]{display:none}
+.sticky-note[data-visible]{visibility:visible;opacity:1;pointer-events:auto;transform:none;transition-delay:0s}
+.sticky-note__message{display:flex;align-items:center;gap:.68rem;min-width:0}
+.sticky-note__glyph{flex:0 0 1.5rem;width:1.5rem;height:1.5rem;color:var(--red,#ff481b)}
+.sticky-note__copy{display:block;min-width:0;line-height:1.14;overflow-wrap:anywhere}
+.sticky-note strong{display:block;font-size:.925rem;font-weight:600;letter-spacing:-.025em}
+.sticky-note small{display:block;margin-top:.14rem;color:#5e5c55;font-size:.77rem;letter-spacing:-.01em}
+.sticky-note__action{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  padding:.6em 1.22em;border-radius:999px;background:var(--conversion-blue,#2453ff);color:white;
+  max-width:min(15rem,43vw);text-align:center;overflow-wrap:anywhere;
+  font-size:.88rem;letter-spacing:-.02em;line-height:1.15;font-weight:550;text-decoration:none;
+  transition:background-color .22s,color .22s;
+}
+.sticky-note__action:focus-visible{outline:2px solid #14265c;outline-offset:2px}
+@media(max-width:462px){
+  .sticky-note{
+    inset-block-end:calc(10px + env(safe-area-inset-bottom,0px));
+    max-width:calc(100% - 1rem);padding:4px 4px 4px .8rem;gap:.62rem;
+  }
+  .sticky-note__message{gap:.43rem}
+  .sticky-note__glyph{flex-basis:1.15rem;width:1.15rem;height:1.15rem}
+  .sticky-note strong{font-size:.84rem}
+  .sticky-note small{font-size:.708rem}
+  .sticky-note__action{font-size:.81rem;padding-inline:.95em}
+}
+@media(max-width:375px){
+  .sticky-note{gap:.45rem;padding-left:.72rem}
+  .sticky-note strong{font-size:.8rem}
+  .sticky-note__glyph{flex-basis:1.05rem;width:1.05rem;height:1.05rem}
+  .sticky-note__action{font-size:.78rem;padding-inline:.8em}
+}
+@media(max-width:349px){
+  .sticky-note small{display:none}
+  .sticky-note{gap:.7rem;padding-left:.8rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .sticky-note,.sticky-note__action{transition:none;transform:none}
+}
+body:has(dialog[open]) .sticky-note[data-visible]{opacity:0;pointer-events:none}

@@ -1,0 +1,91 @@
+/* A type-led front cover: cropped, folded asterisk and cutout on the same baseline. */
+#main .hero-main {isolation:isolate;}
+#main .hero-main .portrait {isolation:isolate;right:0;}
+#main .hero-main .portrait .artist {
+  clip-path:none;mask-image:none;right:auto;left:50%;
+  height:auto;max-height:none;object-fit:contain;object-position:center bottom;
+  transform-origin:50% 33%;
+  transform:translate3d(-50%,var(--headY,0px),0) scale(var(--zoom,1));
+  filter:contrast(1.025) saturate(.98) drop-shadow(-2px 0 0 #f5f4ef) drop-shadow(2px 0 0 #f5f4ef);
+}
+#main .portrait .paths {width:100%;height:34%;right:0;top:0;}
+.hero-rotor {
+  position:absolute;aspect-ratio:1;left:50%;top:58%;width:92%;
+  color:var(--red);pointer-events:none;
+  transform:translate3d(calc(-50% + var(--dx,0px)),calc(-50% + var(--dy,0px)),0) scale(var(--rotor-scale,1));
+}
+.hero-rotor .cover-register {position:absolute;inset:-6.5%;width:113%;max-width:none;color:#2e2722;}
+.hero-rotor .cover-star {
+  width:100%;height:100%;overflow:visible;
+  animation:whlges-rotor 68s linear infinite paused;
+}
+.hero-rotor.is-turning .cover-star {animation-play-state:running}
+@keyframes whlges-rotor {from{transform:rotate(12deg)}to{transform:rotate(372deg)}}
+@media (prefers-reduced-motion:reduce) {
+  .hero-rotor .cover-star {animation:none!important;transform:rotate(12deg)}
+}
+@media(min-width:881px){
+  #main .hero-main {--hero-height:clamp(29rem,100svh - var(--head),min(61vw,77rem));height:auto;min-height:var(--hero-height);padding-block:1.55rem;}
+  #main .hero-main .portrait {width:min(55vw,calc(var(--hero-height)*1.17));right:-.25vw;}
+  #main .hero-main .portrait .artist {
+    width:min(93%,calc(var(--hero-height)*.806)); top:15.5%;
+  }
+  #main .hero-main .hero-rotor {width:min(86%,calc(var(--hero-height)*1.024));}
+  #main .hero-type {padding:0 0 1.25rem;}
+  #main #intro {
+    font-size:clamp(5.1rem,min(11.04vw,var(--hero-height)*.221),16rem);
+    line-height:.876;letter-spacing:-.071em;
+  }
+  #main #intro .line:nth-child(2){position:relative;margin-left:.68em;}
+  #main #intro .line:nth-child(2)::before {
+    content:"";position:absolute;top:.29em;left:-.605em;width:.456em;height:.456em;
+    background:currentColor;clip-path:polygon(0 41%,69% 41%,39% 11%,50% 0,100% 50%,50% 100%,39% 89%,69% 59%,0 59%);
+  }
+  #main #intro em {font-size:.62em;letter-spacing:-.054em;line-height:1;margin-top:.047em;padding-bottom:.11em}
+  #main .hero-type .standfirst {
+    margin-top:clamp(.8rem,2.25svh,1.85rem);
+    margin-bottom:calc(clamp(1.2rem,3svh,2.25rem) + 18px);
+    max-width:min(40vw,25em);
+  }
+}
+@media(min-width:881px) and (max-height:665px){
+  #main #intro {font-size:min(11.04vw,calc(var(--hero-height)*.203))}
+  #main .hero-type .standfirst {margin-block:.85rem 2rem;line-height:1.25;max-width:42vw;}
+  #main .hero-main {padding-block:1rem}
+}
+@media(max-width:880px){
+  #main .hero-main {padding-top:calc(clamp(1.75rem,6vw,2.6rem) - 10px)}
+  #main #intro {font-size:clamp(2rem,14.4vw,6.7rem);line-height:.98;letter-spacing:-.067em}
+  #main #intro em {font-size:.99em;letter-spacing:-.057em;}
+  #main .hero-type .standfirst {margin-block:.88rem 2rem}
+  #main .hero-main .portrait {width:100vw;margin:1.15rem calc(-1*var(--gutter)) 0;height:min(97vw,43rem)}
+  #main .hero-main .portrait .artist {top:15.3%;width:min(87vw,38rem)}
+  #main .hero-main .hero-rotor {width:min(95vw,41rem);top:59%}
+  #main .portrait .paths {width:min(100vw,44rem);left:50%;transform:translateX(-50%)}
+}
+@media(max-width:360px) {
+  #main .hero-actions {gap:.92rem}
+  #main .hero-actions .cta {padding-inline:1.13em}
+}
+
+/* Photos uploaded through the editor can be landscape or non-transparent. */
+#main .hero-main .portrait .artist.custom-portrait{
+  aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;
+  clip-path:inset(0 round 50% 50% 0 0);
+}
+
+/* Make the longer first word sit inside the typography column. */
+#main #intro[data-title="leads"] .line:first-child {font-size:.72em;line-height:1.13}
+@media(min-width:881px){
+  #main #intro[data-title="leads"] .line:first-child {font-size:min(.72em,8vw)}
+}
+@media(max-width:880px){
+  #main #intro[data-title="leads"] .line:first-child {font-size:.77em;line-height:1.07}
+}
+
+/* lead-letterspacing: open just the two heavy lines; leave the display line as it was. */
+#main #intro[data-title="leads"] .line {letter-spacing:-.050em}
+@media(max-width:880px){
+  #main #intro[data-title="leads"]{white-space:normal}
+  #main #intro[data-title="leads"] .line{display:block;width:fit-content;max-width:100%}
+}

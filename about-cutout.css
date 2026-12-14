@@ -1,0 +1,54 @@
+/* A warm editorial plate, with the original scroll-driven star retained. */
+#approach .intro .frame.portrait-cutout {
+  isolation:isolate;
+  aspect-ratio:1.04;
+  background:transparent;
+}
+#approach .portrait-cutout::before,
+#approach .portrait-cutout::after {
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:10% 12%;
+  border-radius:50%;
+  border:1px solid #ff693bd0;
+  pointer-events:none;
+}
+#approach .portrait-cutout::before {
+  background:radial-gradient(circle at 44% 58%,#38231b 0%,#241c18 54%,#191816 88%);
+}
+#approach .portrait-cutout::after {
+  inset:5% 7%;
+  border-color:#ff693b42;
+  transform:rotate(-13deg) scaleY(.94);
+}
+#approach .intro .frame.portrait-cutout img {
+  position:absolute;
+  z-index:1;
+  inset:auto 0 -18% 0;
+  width:98%;
+  height:112%;
+  margin-inline:auto;
+  object-fit:contain;
+  object-position:50% 100%;
+  transform:translateY(calc(var(--pan, 0%) * .36));
+  filter:drop-shadow(1.7px 0 0 #ff6a42) drop-shadow(-1.7px 0 0 #ff6a42)
+         drop-shadow(0 1.7px 0 #ff6a42) drop-shadow(0 -1.7px 0 #ff6a42);
+}
+#approach .intro .frame.portrait-cutout .stamp {
+  right:4%;
+  bottom:8%;
+  width:22%;
+  z-index:2;
+  color:#ff5d33;
+  pointer-events:none;
+  filter:drop-shadow(0 0 1px #15110e) drop-shadow(0 3px 4px #15110e66);
+}
+#approach .portrait-cutout .stamp svg {display:block}
+@media (max-width:880px) {
+  #approach .intro .frame.portrait-cutout {aspect-ratio:1.12}
+  #approach .intro .frame.portrait-cutout img {height:116%;bottom:-19%}
+}
+@media (prefers-reduced-motion:reduce) {
+  #approach .intro .frame.portrait-cutout img {transform:none}
+}

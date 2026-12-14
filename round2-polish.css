@@ -1,0 +1,37 @@
+/* Move the portrait, its halo and disc as one unit. */
+@media (min-width:881px) {
+  #main .hero-main .portrait {right:clamp(24px,4.05vw,74px)}
+}
+#approach .portrait-understroke {
+  position:absolute;z-index:2;left:50%;bottom:0;
+  width:min(98%,86.15%);
+  transform:translateX(-50%);
+  height:2px;
+  background:#ff6a42;
+  pointer-events:none;
+}
+@media(max-width:880px){
+  #approach .portrait-understroke {width:82.85%}
+}
+#scroll-inquiry .sticky-note__glyph {
+  overflow:visible;
+  transform:rotate(var(--roll,0deg));
+}
+#audit a.cta[href="#contact"] {
+  background:#fffcf4;
+  color:#1e1915;
+  border:1px solid #1e1915;
+}
+@media(hover:hover) {
+  #audit a.cta[href="#contact"]:hover {background:#1e1915;color:#fffcf4}
+}
+@media(max-width:355px){
+  #scroll-inquiry .sticky-note__glyph {display:block}
+}
+@media(min-width:881px){
+  /* The photo is inset from the viewport now, so soften only the outer
+     shoulder trim instead of exposing the source rectangle at the edge. */
+  #main .hero-main .portrait .artist {
+    mask-image:linear-gradient(to right,#000 0% 94%,transparent 100%);
+  }
+}

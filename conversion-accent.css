@@ -1,0 +1,24 @@
+:root {
+  --conversion-blue: #2453ff;
+  --conversion-hover: #3762ff;
+  --conversion-ink: #fff;
+}
+/* Reserve the secondary accent for actions that open or send an inquiry. */
+body :is(a.cta[href="#contact"]:not(.top-cta, #audit a), #quiz-lead, .sticky-note__action, #copy:not(:disabled)) {
+  background: var(--conversion-blue);
+  color: var(--conversion-ink);
+  border-color: var(--conversion-blue);
+}
+@media (hover: hover) {
+  body :is(a.cta[href="#contact"]:not(.top-cta, #audit a), #quiz-lead, .sticky-note__action, #copy:not(:disabled)):hover {
+    background: var(--conversion-hover) !important;
+    color: var(--conversion-ink) !important;
+    border-color: var(--conversion-ink);
+  }
+}
+body :is(a.cta[href="#contact"]:not(.top-cta, #audit a), #quiz-lead, .sticky-note__action, #copy:not(:disabled)):focus-visible {
+  outline: 2px solid #14265c;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 7px var(--conversion-blue);
+}
+
