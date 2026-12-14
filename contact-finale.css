@@ -222,3 +222,7 @@
 @media(max-width:880px){
   #contact .finale h2 {font-size:clamp(1.23rem,9.05cqw,3.6rem)}
 }
+
+/* The native dialog locks body scroll. Keep the viewport width (and the
+   banner's scroll position) stable on browsers with a physical scrollbar. */
+html:has(.inquiry[open]) { scrollbar-gutter:stable }

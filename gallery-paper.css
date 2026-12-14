@@ -29,10 +29,19 @@
 #cases.wg-gallery [data-layout=stage] .wg-print{height:100%;border-radius:.65rem;box-shadow:0 1.7rem 4.5rem -2.2rem #42392657,0 0 0 1px #1818162e}
 #cases.wg-gallery [data-layout=stage] .wg-item:not([data-current]) .wg-look,#cases.wg-gallery [data-layout=stage] .wg-item>:not(.wg-print){display:none}
 #cases.wg-gallery [data-layout=stage] .wg-item[inert]{opacity:0;pointer-events:none}
+/* The CMS marks only its featured cover as active. The static export has
+   no state at all. Lay out the first print and its two neighbours in CSS
+   before JS takes over, so slow or unavailable scripts cannot blank the sides. */
+#cases.wg-gallery [data-layout=stage] .wg-stage:not([data-ready]) .wg-item{visibility:hidden;transition:none}
+#cases.wg-gallery [data-layout=stage] .wg-stage:not([data-ready]) .wg-item:first-child{visibility:visible;transform:none;filter:none;opacity:1;z-index:1}
+#cases.wg-gallery [data-layout=stage] .wg-stage:not([data-ready]) .wg-item:nth-child(2){--pos:1;visibility:visible;opacity:.68}
+#cases.wg-gallery [data-layout=stage] .wg-stage:not([data-ready]) .wg-item:last-child:nth-child(n+3){--pos:-1;visibility:visible;opacity:.68}
 #cases.wg-gallery .wg-caption{margin-top:clamp(1.8rem,2.4vw,3.2rem)}
 #cases.wg-gallery .wg-info h3,#cases.wg-gallery .wg-name{font-size:clamp(1.8rem,2.65vw,3.5rem);line-height:1.1;letter-spacing:-.052em;font-weight:600}
 #cases.wg-gallery .wg-info p,#cases.wg-gallery .wg-about{color:#55554f;margin-top:.47rem;line-height:1.35;letter-spacing:-.018em;font-size:clamp(1rem,1.17vw,1.4rem)}
 #cases.wg-gallery .wg-nav,#wg-viewer .wg-nav{gap:1.4rem;flex:none}
+#cases.wg-gallery .wg-nav[hidden],#wg-viewer .wg-nav[hidden],#wg-viewer #work-full[hidden],#cases.wg-gallery .wg-item[hidden],#cases.wg-gallery .wg-toggle{display:none}
+#wg-viewer .wg-notice{margin:0;padding:1rem;background:var(--paper,#f5f4ef);line-height:1.4}
 #cases.wg-gallery .wg-nav button,#wg-viewer .wg-nav button{font-size:1rem;min-height:2.8rem;padding:.65rem 1.5rem;line-height:1.14;border-radius:100vmax;border:1px solid #18181658;transition:background .3s,border-color .3s}
 #cases.wg-gallery output,#wg-viewer output{font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap}
 #cases.wg-gallery [data-layout=grid] .wg-stage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:clamp(2.4rem,4vw,5rem) clamp(1.5rem,2.95vw,4.5rem)}
@@ -76,7 +85,7 @@
  #wg-viewer{width:96vw}
 }
 @media(max-width:740px){
- #cases.wg-gallery{--wg-track:min(77vw,68svh);padding-block:4.3rem 5rem}
+ #cases.wg-gallery{--wg-track:min(73vw,68svh);padding-block:4.3rem 5rem;scroll-margin-block-start:-4rem}
  #cases.wg-gallery .wg-heading{display:block}
  #cases.wg-gallery .wg-heading h2{font-size:10.25vw}
  #cases.wg-gallery .wg-heading em{display:block}
@@ -84,11 +93,23 @@
  #cases.wg-gallery .wg-switch button{padding:.62rem 1.05rem}
  #cases.wg-gallery .wg-filters{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;margin:1rem calc(-1*var(--gutter)) 1.45rem;gap:1.25rem;padding-inline:var(--gutter)}
  #cases.wg-gallery .wg-filters button:focus-visible{outline-offset:-1px}
- #cases.wg-gallery [data-layout=stage] .wg-item{transform:translate3d(calc(var(--pos,0)*90%),0,-180px) rotateY(calc(var(--pos,0)*-31deg))}
+ /* Keep a visible sliver of each neighbouring print, with a consistent gutter. */
+ #cases.wg-gallery [data-layout=stage] .wg-stage{transform:none;transform-style:flat}
+ #cases.wg-gallery [data-layout=stage] .wg-item{transform:translate3d(calc(var(--pos,0) * (97% + 10px)),0,0) scale(.94);opacity:.85;filter:none;transition:transform .62s var(--wg-ease),opacity .4s}
+ #cases.wg-gallery [data-layout=stage] .wg-item[data-current]{z-index:1;transform:none}
+ #cases.wg-gallery [data-layout=stage] .wg-item[inert]{transition:none}
+ #cases.wg-gallery [data-layout=stage] .wg-stage:not([data-ready]) .wg-item:not(:first-child){opacity:.85}
+ /* Show a slice of the artwork, not just the white page margins of light cases. */
+ #cases.wg-gallery [data-layout=stage] .wg-stage[data-ready] .wg-item:not([data-current]) .wg-print img,
+ #cases.wg-gallery [data-layout=stage] .wg-stage:not([data-ready]) .wg-item:not(:first-child) .wg-print img{transform:scale(1.65)}
  #cases.wg-gallery [data-layout=stage] .wg-print{border-radius:.45rem}
- #cases.wg-gallery .wg-caption{display:grid;gap:1.2rem;margin-top:1.8rem}
- #cases.wg-gallery .wg-info{min-height:6.1rem}
- #cases.wg-gallery .wg-nav{justify-content:space-between;border-top:1px solid var(--wg-rule);padding-top:1rem}
+ #cases.wg-gallery .wg-caption{display:grid;grid-template-columns:minmax(0,1fr);gap:1.2rem;margin-top:1.8rem}
+ #cases.wg-gallery .wg-info{min-height:6.6rem}
+ #cases.wg-gallery .wg-nav{justify-content:space-between;gap:.45rem;border-top:1px solid var(--wg-rule);padding-top:1rem}
+ #cases.wg-gallery .wg-nav button{padding-inline:clamp(.65rem,3.8vw,1.15rem)}
+ #cases.wg-gallery .wg-nav .wg-toggle{display:grid;place-items:center;flex:none;width:2.8rem;padding:0}
+ #cases.wg-gallery .wg-toggle:before{content:'';box-sizing:border-box;width:.68rem;height:.85rem;border-inline:3px solid currentColor}
+ #cases.wg-gallery .wg-toggle[data-paused=true]:before{width:0;height:0;margin-left:.16rem;border:.46rem solid transparent;border-right:0;border-left:.72rem solid currentColor}
  #cases.wg-gallery [data-layout=grid] .wg-stage{grid-template-columns:1fr}
  #wg-viewer{max-width:100vw;width:100vw;height:100dvh;max-height:100dvh;border-radius:0}
  #wg-viewer .wg-tools{padding:calc(.7rem + env(safe-area-inset-top)) 1rem .7rem;gap:.35rem}
@@ -97,9 +118,14 @@
  #wg-viewer .wg-nav button{font-size:.95rem;padding:.5rem .96rem}
  #wg-viewer .wg-nav output{font-size:.9rem}
 }
-@media(min-width:480px) and (max-width:740px){
+@media(min-width:480px) and (max-width:740px),(max-width:479px) and (max-height:790px){
  #cases.wg-gallery .wg-heading em{display:inline-block}
  #cases.wg-gallery .wg-heading h2{font-size:8.65vw}
+}
+@media(max-width:740px) and (max-height:790px){
+ #cases.wg-gallery .wg-filters{margin-block:.65rem .95rem}
+ #cases.wg-gallery .wg-caption{gap:.65rem;margin-top:1rem}
+ #cases.wg-gallery .wg-nav{padding-top:.7rem}
 }
 @media(max-width:370px){
  #wg-viewer .wg-nav{padding-inline:.5rem;gap:.3rem}
@@ -108,6 +134,7 @@
  #cases.wg-gallery .wg-look{font-size:.9rem}
 }
 @media(prefers-reduced-motion:reduce){
+ #cases.wg-gallery .wg-nav .wg-toggle{display:none}
  #cases.wg-gallery *,#cases.wg-gallery *:after,#wg-viewer,#wg-viewer *{animation:none!important;transition:none!important}
 }
 @media(min-width:741px) and (max-width:850px){

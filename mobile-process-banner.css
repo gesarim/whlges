@@ -1,0 +1,49 @@
+/* A vertical poster after the fifth step. Both rows reflow if CMS text changes.
+   A stable viewport keeps the portrait still when the mobile browser chrome folds. */
+@media (max-width:720px) and (orientation:portrait) {
+  #process .journey__end {
+    grid-template-rows:max-content minmax(min(75vw,24rem),1fr);
+    min-height:min(88vh,202vw);
+    min-height:min(88svh,202vw);
+    row-gap:clamp(1rem,3svh,2.4rem);
+  }
+  #process .journey__message {
+    padding:clamp(1.6rem,4.6svh,3.8rem) clamp(1.15rem,5.7vw,2.9rem) 0;
+  }
+  #process .journey__message h3 {
+    font-size:clamp(2.05rem,min(12vw,6.6svh),4.5rem);
+    line-height:.97;
+    letter-spacing:-.062em;
+    max-width:6.5em;
+    text-wrap:balance;
+  }
+  #process .journey__message p {
+    margin:clamp(.85rem,2svh,1.3rem) 0 clamp(1rem,2.7svh,1.8rem);
+    line-height:1.35;
+    font-size:clamp(.95rem,4.25vw,1.4rem);
+  }
+  #process .journey__cover {
+    margin:0;
+    aspect-ratio:auto;
+    min-width:0;
+    align-self:stretch;
+  }
+  #process .journey__cover img {
+    width:calc(100% - 6px);
+    height:100%;
+    left:3px;
+    bottom:0;
+    object-fit:contain;
+    object-position:center bottom;
+  }
+  #process .journey__fan {
+    width:121%;
+    left:-10.5%;
+    /* On short screens keep the rotating rays clear of the CTA. */
+    top:max(60%,55vw);
+  }
+  #process .journey__ink {bottom:3%}
+}
+
+/* Allow clipped artwork without creating an invisible scroll container. */
+#process .journey__end {overflow:clip}

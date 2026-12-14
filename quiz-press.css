@@ -206,3 +206,9 @@
  #cost .quiz-option:has(input:checked){outline:1px solid Highlight;outline-offset:-3px}
  #cost .survey:before{display:none}
 }
+
+/* Even without scripts the first question and a working contact remain. */
+#cost .quiz-start-link { margin-top:1.6rem; color:var(--q-focus); text-decoration:underline }
+#cost .quiz-option:has(input:disabled) { cursor:default }
+#cost .quiz-option input:disabled { opacity:1; cursor:default }
+#cost #project-quiz:has(.quiz-start-link) .quiz-footer { display:none }

@@ -168,3 +168,20 @@ body>.skip{z-index:32}
     scroll-margin-block-start:calc(0px - min(5.1rem,var(--rhythm) - 1rem));
   }
 }
+/* Use the collapsed button size even before nav.js measures the rail.
+   Otherwise the temporary 24vw desktop cap splits «Обсудить» on phones. */
+@media(max-width:880px) {
+  #top:not([data-collapsed]) .top-cta {
+    max-width:18rem;min-height:2.55rem;line-height:1.15;
+    padding-inline:clamp(.5rem,3.15vw,1.25rem);
+  }
+}
+@media(max-width:410px) {
+  #top:not([data-collapsed]) .top-cta {
+    font-size:clamp(.77rem,3.65vw,.875rem);padding-inline:.72em
+  }
+}
+@media(max-width:345px) {
+  #top:not([data-collapsed]) .nav-rail {gap:.25rem;padding-inline:3.8vw}
+  #top:not([data-collapsed]) .top-cta {font-size:.77rem;padding-inline:.65em}
+}

@@ -6,27 +6,28 @@
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
 <link rel="preload" as="font" type="font/ttf" crossorigin href="assets/golos-3.woff2">
 <link rel="preload" as="font" type="font/ttf" crossorigin href="assets/display.ttf">
-<link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="editorial.css">
+<link rel="stylesheet" href="fonts.css?v=20261214b">
+<link rel="stylesheet" href="editorial.css?v=20261214b">
 <title>WHLGES · Миша, веб-дизайнер</title>
 <meta name="description" content="Создаю сайты для бизнеса: структура, тексты, дизайн и запуск. Портфолио, услуги и стоимость работы.">
-<link rel="stylesheet" href="process.css?v=1">
-<link rel="stylesheet" href="identity.css">
-<link rel="stylesheet" href="gallery-paper.css">
-<link rel="stylesheet" href="compact.css">
-<link rel="stylesheet" href="sticky.css">
-<link rel="stylesheet" href="conversion-accent.css">
-<link rel="stylesheet" href="audit-proof.css">
-<link rel="stylesheet" href="about-cutout.css">
-<link rel="stylesheet" href="heading-cleanup.css">
-<link rel="stylesheet" href="wordmark.css">
-<link rel="stylesheet" href="nav.css">
-<link rel="stylesheet" href="round2-polish.css">
-<link rel="stylesheet" href="round2-banner.css">
-<link rel="stylesheet" href="contact-portrait.css">
-<link rel="stylesheet" href="round3-cover.css">
-<link rel="stylesheet" href="quiz-press.css">
-<link rel="stylesheet" href="contact-finale.css">
+<link rel="stylesheet" href="process.css?v=20261214b">
+<link rel="stylesheet" href="identity.css?v=20261214b">
+<link rel="stylesheet" href="gallery-paper.css?v=20261214b">
+<link rel="stylesheet" href="compact.css?v=20261214b">
+<link rel="stylesheet" href="sticky.css?v=20261214b">
+<link rel="stylesheet" href="conversion-accent.css?v=20261214b">
+<link rel="stylesheet" href="audit-proof.css?v=20261214b">
+<link rel="stylesheet" href="about-cutout.css?v=20261214b">
+<link rel="stylesheet" href="heading-cleanup.css?v=20261214b">
+<link rel="stylesheet" href="wordmark.css?v=20261214b">
+<link rel="stylesheet" href="nav.css?v=20261214b">
+<link rel="stylesheet" href="round2-polish.css?v=20261214b">
+<link rel="stylesheet" href="round2-banner.css?v=20261214b">
+<link rel="stylesheet" href="mobile-process-banner.css?v=20261214b">
+<link rel="stylesheet" href="contact-portrait.css?v=20261214b">
+<link rel="stylesheet" href="round3-cover.css?v=20261214b">
+<link rel="stylesheet" href="quiz-press.css?v=20261214b">
+<link rel="stylesheet" href="contact-finale.css?v=20261214b">
 </head><body><a class="skip" href="#main">К основному содержанию</a>
 <svg width="0" height="0" class="definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -401,11 +402,25 @@
   <a data-source="Стоимость" href="#contact" class="direct">Сразу обсудить проект</a>
  </div>
  <div class="survey"><div class="paperline" aria-hidden="true"><i></i></div><form class="project-quiz" id="project-quiz" novalidate="">
-<div id="quiz-stage"></div>
+<div id="quiz-stage">
+<h3 class="quiz-title" id="quiz-title" tabindex="-1">В какой сфере ваш проект?</h3>
+<p class="quiz-hint" id="quiz-hint">Выберите направление. Это поможет мне понять ваш бизнес и предложить подходящий формат сайта.</p>
+<div role="radiogroup" aria-labelledby="quiz-title" aria-describedby="quiz-hint"><div class="quiz-options">
+<label class="quiz-option"><input type="radio" name="niche" value="Продажа товаров" disabled><span>Продажа товаров</span></label>
+<label class="quiz-option"><input type="radio" name="niche" value="Личный бренд" disabled><span>Личный бренд</span></label>
+<label class="quiz-option"><input type="radio" name="niche" value="Обучение и курсы" disabled><span>Обучение и курсы</span></label>
+<label class="quiz-option"><input type="radio" name="niche" value="Услуги для клиентов" disabled><span>Услуги для клиентов</span></label>
+<label class="quiz-option"><input type="radio" name="niche" value="Медицина и клиники" disabled><span>Медицина и клиники</span></label>
+<label class="quiz-option"><input type="radio" name="niche" value="Услуги для бизнеса" disabled><span>Услуги для бизнеса</span></label>
+<label class="quiz-option"><input type="radio" name="niche" value="Красота и здоровье" disabled><span>Красота и здоровье</span></label>
+<label class="quiz-option"><input type="radio" name="niche" value="Другое" disabled><span>Другое</span></label>
+</div></div>
+<p class="quiz-start-link"><a href="https://t.me/whlges" target="_blank" rel="noopener noreferrer" data-telegram>Обсудить стоимость в Telegram</a></p>
+</div><!-- quiz-first-end -->
 <p class="quiz-error" id="quiz-error" role="alert"></p>
 <div class="quiz-footer">
 <span aria-live="polite" id="quiz-progress">Шаг: 1/7</span><div class="quiz-controls">
-<button aria-label="Предыдущий шаг" id="quiz-back" type="button">Назад</button><button class="cta" id="quiz-next" type="submit">Далее</button>
+<button aria-label="Предыдущий шаг" id="quiz-back" type="button" disabled>Назад</button><button class="cta" id="quiz-next" type="submit" hidden disabled>Далее</button>
 </div>
 </div>
 </form>
@@ -514,9 +529,9 @@
   </div>
   <a class="sticky-note__action" href="#contact" data-source="Приглашение после прокрутки">Обсудить проект</a>
 </aside>
-<script src="site-config.js"></script><script defer src="nav.js"></script>
-<script src="motion.js"></script>
-<script src="portfolio.js"></script><script src="contact.js"></script><script src="quiz.js"></script>
-<script defer src="process.js?v=1"></script>
-<script defer src="sticky.js"></script>
+<script src="site-config.js?v=20261214b"></script><script defer src="nav.js?v=20261214b"></script>
+<script src="motion.js?v=20261214b"></script>
+<script src="portfolio.js?v=20261214b"></script><script src="contact.js?v=20261214b"></script><script src="quiz.js?v=20261214b"></script>
+<script defer src="process.js?v=20261214b"></script>
+<script defer src="sticky.js?v=20261214b"></script>
 </body></html>
